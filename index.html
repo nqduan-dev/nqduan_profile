@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngo Quang Duan | Profile</title>
+<link rel="icon" type="image/png" href="https://i.postimg.cc/Fs5pQp6c/avatar.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0b1120;
+  --card:#111827;
+  --text:#e5e7eb;
+  --accent:#ffffff;
+}
+
+body.light{
+  --bg:#f4f4f5;
+  --card:#ffffff;
+  --text:#111827;
+  --accent:#000000;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Fira Code',monospace;
+  transition:.3s ease;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size:40px 40px;
+  z-index:-1;
+}
+
+/* FIXED CONTROLS */
+.top-controls{
+  position:fixed;
+  top:20px;
+  right:25px;
+  display:flex;
+  gap:12px;
+  z-index:10000;
+}
+
+.control-btn{
+  width:44px;height:44px;
+  border-radius:12px;
+  background:var(--card);
+  border:2px solid var(--accent);
+  color:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  transition:.2s;
+}
+.control-btn:hover{transform:translateY(-3px)}
+
+.clock{
+  position:fixed;
+  top:20px;
+  left:25px;
+  background:var(--card);
+  padding:10px 16px;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:600;
+  z-index:10000;
+}
+
+section{
+  padding:140px 8% 80px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s ease}
+.reveal.active{opacity:1;transform:translateY(0)}
+
+.name{
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(28px,6vw,48px);
+  font-weight:800;
+  margin:20px 0 40px;
+  display:flex;
+  gap:3px;
+}
+.name span{opacity:0;transition:.3s}
+
+.avatar{
+  width:clamp(200px,40vw,280px);
+  height:clamp(200px,40vw,280px);
+  border-radius:20px;
+  object-fit:cover;
+  margin-bottom:30px;
+  transition:.3s;
+}
+.avatar:hover{transform:scale(.95)}
+
+.code-box{
+  width:100%;
+  max-width:750px;
+  background:#0d1117;
+  border-radius:15px;
+  padding:25px;
+  font-size:14px;
+  line-height:1.6;
+  overflow-x:auto;
+  margin-top:40px;
+  text-align:left;
+}
+
+.key{color:#79c0ff}
+.string{color:#a5d6ff}
+.value{color:#facc15}
+.boolean{color:#ff7b72}
+
+.section-title{
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(22px,5vw,36px);
+  font-weight:800;
+  margin:100px 0 50px;
+}
+
+.projects{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:60px;
+}
+
+.project{
+  background:var(--card);
+  border-radius:20px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:40px;
+  padding:30px;
+  transition:transform .15s ease;
+  transform-style:preserve-3d;
+}
+
+.project img{
+  width:50%;
+  border-radius:15px;
+  object-fit:cover;
+  transition:.3s;
+}
+.project img:hover{transform:scale(.95)}
+
+.project-content{width:50%;text-align:left}
+.project-content h3{margin-bottom:15px}
+.project-content p{margin-bottom:20px}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 18px;
+  border-radius:10px;
+  font-weight:600;
+  text-decoration:none;
+  border:2px solid var(--accent);
+  background:var(--accent);
+  color:var(--bg);
+  transition:.2s;
+}
+body.light .btn{
+  background:#000;
+  color:#fff;
+  border-color:#000;
+}
+.btn:hover{transform:translateY(-3px)}
+
+.contacts{
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  margin-top:40px;
+}
+
+.contact-btn{
+  width:45px;height:45px;
+  border-radius:10px;
+  border:2px solid var(--accent);
+  background:var(--accent);
+  color:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  transition:.2s;
+  text-decoration:none;
+}
+body.light .contact-btn{
+  background:#000;
+  color:#fff;
+  border-color:#000;
+}
+.contact-btn:hover{transform:translateY(-4px)}
+
+footer{
+  margin-top:120px;
+  padding:50px 0;
+  font-family:'Montserrat',sans-serif;
+  opacity:.8;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+/* Phần Công nghệ phát triển - chỉ HTML cơ bản, style tối thiểu để hiển thị ổn */
+.skills {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin: 40px 0;
+}
+
+.skill-card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 28px 24px;
+  width: 320px;
+  text-align: center;
+  transition: all 0.25s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.skill-card i {
+  font-size: 48px;
+  margin-bottom: 16px;
+  color: var(--accent);
+}
+
+.skill-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.skill-card p {
+  font-size: 14px;
+  opacity: 0.85;
+  line-height: 1.5;
+}
+
+@media(max-width:900px){
+  .project{flex-direction:column}
+  .project img,.project-content{width:100%}
+  .project-content{text-align:center}
+  
+  .skills {
+    flex-direction: column;
+    align-items: center;
+  }
+  .skill-card {
+    width: 90%;
+    max-width: 380px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="clock" id="clock"></div>
+
+<div class="top-controls">
+  <div class="control-btn" onclick="toggleMode()"><i class="fas fa-moon"></i></div>
+  <div class="control-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></div>
+</div>
+
+<section>
+
+<img src="https://i.postimg.cc/Fs5pQp6c/avatar.png" class="avatar reveal">
+<div class="name reveal" id="animatedName"></div>
+
+<div class="code-box reveal">
+<pre>{
+  <span class="key">"name"</span>: <span class="string">"Ngo Quang Duan"</span>,
+  <span class="key">"alias"</span>: <span class="string">"Nqduan"</span>,
+  <span class="key">"location"</span>: <span class="string">"Nam Dinh"</span>,
+  <span class="key">"birthday"</span>: <span class="string">"13/06/200x"</span>,
+  <span class="key">"interest"</span>: <span class="string">"Eat, Sleep and Relax"</span>,
+  <span class="key">"bio"</span>: <span class="string">"Hello World, Welcome to my profile!"</span>
+}</pre>
+</div>
+
+<h2 class="section-title reveal">Dự Án</h2>
+
+<div class="projects reveal">
+
+<div class="project" onmousemove="tilt(event,this)" onmouseleave="resetTilt(this)">
+<img src="https://i.postimg.cc/W3cz4DcQ/github.jpg">
+<div class="project-content">
+<h3>Bot Zalo V1.5.5</h3>
+<p>Zalo ChatBot được phát triển bằng <b>JavaScript</b> Tác giả: <b>NDQ</b> Mod lại bởi <b>Nqduan</b></p>
+<p>🛠 Quản lý nhóm Zalo tự động</p>
+<p>Chống Spam, Chặn Liên kết</p>
+<p>Chống Gửi Ảnh Nhạy Cảm</p>
+<p>Chống Thu Hồi Tin Nhắn</p>
+<p>Chỉ Được Phép Gửi Tin Nhắn Văn Bản</p>
+<p>Kick Thành Viên, Chặn Thành Viên</p>
+<p>Tự Động Duyệt Thành Viên, Chào Mừng Thành Viên Mới</p>
+<a href="https://github.com/nqd136/nqd_share_v1.5.5" target="_blank" rel="noopener" class="btn">
+<i class="fab fa-github"></i> GitHub
+</a>
+</div>
+</div>
+
+<div class="project" onmousemove="tilt(event,this)" onmouseleave="resetTilt(this)">
+<img src="https://i.postimg.cc/8cKTLcxp/webapi.jpg">
+<div class="project-content">
+<h3>Website API</h3>
+<p>APIs VNV là nền tảng cung cấp giải pháp API toàn diện cho lập trình viên.</p> 
+<p>Tích hợp mạnh mẽ các dịch vụ AI (Gemini, ChatGPT), Media Downloader (TikTok, YouTube), và các tiện ích Social Media, QR Code, Utilities.</p>
+<p>Hệ thống được tối ưu hóa cho tốc độ phản hồi nhanh nhất.</p>
+<a href="https://nqduan.id.vn" target="_blank" rel="noopener" class="btn">
+<i class="fas fa-globe"></i> Visit Website
+</a>
+</div>
+</div>
+
+</div>
+
+<h2 class="section-title reveal">Công nghệ phát triển</h2>
+
+<div class="skills reveal">
+  <div class="skill-card">
+    <i class="fas fa-code"></i>
+    <h3>ADVANCED JAVASCRIPT</h3>
+    <p>Làm chủ các thư viện phức tạp, tối ưu hóa hiệu năng và kiến trúc mã nguồn sạch.</p>
+  </div>
+
+  <div class="skill-card">
+    <i class="fas fa-cubes"></i>
+    <h3>API ARCHITECT</h3>
+    <p>Thiết kế và triển khai các hệ thống API RESTful quy mô lớn, bảo mật và tin cậy.</p>
+  </div>
+
+  <div class="skill-card">
+    <i class="fas fa-database"></i>
+    <h3>DATA ENGINEERING</h3>
+    <p>Xử lý và phân tích dữ liệu lớn, quản trị cơ sở dữ liệu NoSQL chuyên nghiệp.</p>
+  </div>
+</div>
+
+<h2 class="section-title reveal">Contact</h2>
+
+<div class="contacts reveal">
+<a href="mailto:nqduan13062007@gmail.com" class="contact-btn">
+<i class="fas fa-envelope"></i>
+</a>
+
+<a href="https://www.facebook.com/share/1CJDqmsgDT/?mibextid=wwXIfr" target="_blank" rel="noopener" class="contact-btn">
+<i class="fab fa-facebook"></i>
+</a>
+
+<a href="https://www.youtube.com/@nqduan" target="_blank" rel="noopener" class="contact-btn">
+<i class="fab fa-youtube"></i>
+</a>
+
+<a href="https://github.com/nqd136" target="_blank" rel="noopener" class="contact-btn">
+<i class="fab fa-github"></i>
+</a>
+</div>
+
+</section>
+
+<audio id="bgMusic" src="https://files.catbox.moe/6vktxq.mp3" autoplay loop></audio>
+
+<footer class="reveal">
+© 2026 Ngo Quang Duan.
+</footer>
+
+<script>
+const text="Ngô Quang Duẩn";
+const container=document.getElementById("animatedName");
+text.split("").forEach(letter=>{
+  const span=document.createElement("span");
+  span.textContent=letter;
+  container.appendChild(span);
+});
+const letters=document.querySelectorAll("#animatedName span");
+let visible=true;
+function animateText(){
+  if(visible){letters.forEach((l,i)=>setTimeout(()=>l.style.opacity=1,i*60));}
+  else{[...letters].reverse().forEach((l,i)=>setTimeout(()=>l.style.opacity=0,i*60));}
+  visible=!visible;
+}
+setInterval(animateText,2500);
+animateText();
+
+function updateClock(){
+  document.getElementById("clock").textContent=new Date().toLocaleTimeString();
+}
+setInterval(updateClock,1000);
+updateClock();
+
+function toggleMode(){
+  document.body.classList.toggle("light");
+}
+
+const music=document.getElementById("bgMusic");
+function toggleMusic(){
+  music.paused?music.play():music.pause();
+}
+
+function tilt(e,el){
+  const rect=el.getBoundingClientRect();
+  const x=e.clientX-rect.left;
+  const y=e.clientY-rect.top;
+  const rotateX=-(y-rect.height/2)/70;
+  const rotateY=(x-rect.width/2)/70;
+  el.style.transform=`rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+}
+function resetTilt(el){
+  el.style.transform="rotateX(0) rotateY(0)";
+}
+
+function revealOnScroll(){
+  const reveals=document.querySelectorAll('.reveal');
+  reveals.forEach(el=>{
+    const windowHeight=window.innerHeight;
+    const elementTop=el.getBoundingClientRect().top;
+    if(elementTop<windowHeight-100){
+      el.classList.add('active');
+    }
+  });
+}
+window.addEventListener('scroll',revealOnScroll);
+revealOnScroll();
+</script>
+
+</body>
+</html>
